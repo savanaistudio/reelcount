@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalo Dental</title>
+<meta name="claude:search" content="A luxury dental clinic website in deep plum, pearl white and rose gold, with treatments, doctors, patient reviews and an appointment booking form. A built-in admin panel lets staff edit all site content and manage appointment requests.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#2b0f22;--pearl:#fbf8f6;--rose:#c9937a;--rose2:#e8c2ad;--ink:#21141c;--mute:#7a6872;--line:#ead9d0}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:16px/1.65 Manrope,system-ui,sans-serif;color:var(--ink);background:var(--pearl)}
+a{color:inherit;text-decoration:none}img{max-width:100%}
+.w{max-width:1240px;margin:auto;padding:0 22px}
+h1,h2,h3{font-family:Italiana,Georgia,serif;font-weight:400;line-height:1.05}
+h2{font-size:clamp(2.2rem,5vw,3.4rem)}h3{font-size:1.6rem}
+.lead{color:var(--mute);max-width:560px;margin:14px 0 46px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 28px;border-radius:999px;border:1px solid var(--rose);background:var(--rose);color:var(--plum);font:600 15px Manrope,sans-serif;cursor:pointer;transition:.25s}
+.btn:hover{background:var(--rose2);border-color:var(--rose2)}.btn.ghost{background:transparent;color:var(--rose2)}.btn.ghost:hover{background:#ffffff12}
+.btn.dark{background:var(--plum);color:#fff;border-color:var(--plum)}.btn.sm{min-height:38px;padding:0 16px;font-size:13px}.btn.red{background:#9b2c3a;border-color:#9b2c3a;color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+header{position:fixed;inset:0 0 auto;z-index:20;transition:.3s}header.s{background:#2b0f22ee;backdrop-filter:blur(10px)}
+nav{display:flex;align-items:center;justify-content:space-between;height:78px;color:#fff}
+.logo{font-family:Italiana,serif;font-size:1.9rem}.logo i{color:var(--rose);font-style:normal}
+nav ul{display:flex;gap:34px;list-style:none;font-size:14px}nav ul a{opacity:.8}nav ul a:hover{opacity:1;color:var(--rose2)}
+.hero{background:radial-gradient(ellipse at 75% 40%,#5a2448 0,var(--plum) 60%);color:#fff;padding:140px 0 0;overflow:hidden}
+.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,7vw,5.4rem)}.hero h1 em{color:var(--rose2);font-style:normal}
+.hero p{color:#e9dbe3;max-width:500px;margin:24px 0 36px;font-size:17px}
+.art{aspect-ratio:1;max-height:560px}.art svg{width:100%;height:100%}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #ffffff22;margin-top:60px}
+.strip div{padding:30px 0}.strip b{font-family:Italiana,serif;font-size:2.6rem;font-weight:400;color:var(--rose2);display:block;line-height:1}.strip span{font-size:13px;color:#cdb8c4}
+section{padding:110px 0}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.svc article{padding:40px 34px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:.35s}
+.svc article:hover{background:var(--plum);color:#fff}.svc article:hover p{color:#d9c6d0}
+.svc .n{font-family:Italiana,serif;color:var(--rose);font-size:1.1rem}.svc h3{margin:56px 0 10px}.svc p{color:var(--mute);font-size:15px}
+.docs{background:var(--plum);color:#fff}.docs .lead{color:#cdb8c4}
+.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px}
+.doc .ph{aspect-ratio:4/5;border-radius:200px 200px 8px 8px;background:linear-gradient(160deg,#4a1c3b,#1c0816);display:grid;place-items:center;overflow:hidden;border:1px solid #ffffff1a}
+.doc .ph img{width:100%;height:100%;object-fit:cover}.doc .ph span{font-family:Italiana,serif;font-size:4rem;color:var(--rose)}
+.doc h3{margin:22px 0 4px}.doc p{color:var(--rose2);font-size:14px}.doc small{display:block;color:#cdb8c4;margin-top:8px}
+.rv{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none;overscroll-behavior-x:contain}.rv::-webkit-scrollbar{display:none}
+.rv blockquote{flex:0 0 min(86%,420px);scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:8px;padding:40px}
+.rv blockquote p{font-family:Italiana,serif;font-size:1.6rem;line-height:1.3}.rv cite{display:block;margin-top:22px;font-style:normal;font-size:13px;color:var(--rose);font-weight:600}
+.arr{display:flex;gap:10px;margin-top:24px}.arr button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px;color:var(--plum)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+form.f{display:grid;gap:14px}
+input,textarea,select{width:100%;padding:15px 18px;border:1px solid var(--line);border-radius:6px;font:16px Manrope,sans-serif;background:#fff;color:var(--ink)}
+.info{background:var(--plum);color:#fff;border-radius:8px;padding:46px;display:grid;gap:24px;align-content:start}
+.info label{font-size:12px;color:var(--rose2);display:block;margin-bottom:2px}.info a,.info span{font-size:17px;overflow-wrap:anywhere}
+footer{background:#1c0816;color:#bba6b2;padding:46px 0;font-size:14px}
+.fr{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center}
+.wa{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px #0004;z-index:15}
+#admin{display:none;position:fixed;inset:0;background:#f4eeea;z-index:50;overflow:auto;overflow-x:hidden}
+.side{position:fixed;inset:0 auto 0 0;width:230px;background:var(--plum);color:#fff;padding:24px 14px}
+.side button{display:block;width:100%;text-align:left;background:none;border:0;color:#d9c6d0;padding:11px 14px;border-radius:6px;cursor:pointer;font:500 14px Manrope,sans-serif}
+.side button.on,.side button:hover{background:#ffffff14;color:#fff}
+.main{margin-left:230px;padding:36px}.main h2{font-size:2.4rem;margin-bottom:22px}
+.box{background:#fff;padding:24px;border-radius:8px;margin-bottom:20px;overflow-x:auto}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.box label{font-size:12px;color:var(--mute);font-weight:600}
+table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #f0e6e1;text-align:left;font-size:14px;vertical-align:top}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}.kp div{background:#fff;padding:24px;border-radius:8px}.kp b{font-family:Italiana,serif;font-size:2.8rem;font-weight:400;color:var(--plum);display:block}
+.center{max-width:420px;margin:12vh auto;background:#fff;padding:40px;border-radius:10px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--plum);color:#fff;padding:12px 24px;border-radius:99px;display:none;z-index:99}
+@media(max-width:900px){nav ul{display:none}.hg,.ct{grid-template-columns:minmax(0,1fr)}.art{max-width:380px;margin:auto}.svc{grid-template-columns:minmax(0,1fr)}.svc h3{margin-top:24px}.hero{padding-top:110px}section{padding:76px 0}.info{padding:30px}.ct{gap:40px}
+.side{position:static;width:auto;display:flex;flex-wrap:wrap;gap:4px}.side button{width:auto;padding:8px 12px}.side .logo{display:none}.main{margin-left:0;padding:18px}.row{grid-template-columns:minmax(0,1fr)}nav .btn{min-height:40px;padding:0 16px;font-size:13px}.center{margin:8vh 16px}}
+@media(max-width:520px){.strip b{font-size:1.8rem}.strip span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="w"><nav><a class="logo" id="brand" href="#top"></a>
+<ul><li><a href="#services">Treatments</a></li><li><a href="#doctors">Doctors</a></li><li><a href="#reviews">Stories</a></li><li><a href="#contact">Visit</a></li></ul>
+<a class="btn" href="#contact">Book a visit</a></nav></div></header>
+
+<div class="hero" id="top"><div class="w"><div class="hg">
+ <div><h1 id="h-title"></h1><p id="h-sub"></p><a class="btn" href="#contact">Reserve appointment</a> <a class="btn ghost" id="h-call">Call the clinic</a></div>
+ <div class="art"><svg viewBox="0 0 400 400" role="img" aria-label="Illustrated tooth">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e9d6dd"/></linearGradient>
+  <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2cfbb"/><stop offset="1" stop-color="#b57a60"/></linearGradient></defs>
+  <circle cx="200" cy="200" r="170" fill="none" stroke="url(#rg)"/><circle cx="200" cy="200" r="140" fill="none" stroke="#ffffff22"/>
+  <path d="M200 92c-22-14-58-20-80-4-30 22-24 72-12 108 8 26 14 64 22 96 6 22 30 24 36 0l14-56c4-14 16-14 20 0l14 56c6 24 30 22 36 0 8-32 14-70 22-96 12-36 18-86-12-108-22-16-58-10-80 4z" fill="url(#g)"/>
+  <path d="M150 120c10-10 30-12 44-4" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <g fill="url(#rg)"><path d="M300 90l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/><path d="M96 280l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M318 250l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g>
+ </svg></div>
+</div><div class="strip" id="stats"></div></div></div>
+
+<section id="services"><div class="w"><h2>Treatments, refined.</h2><p class="lead">Every procedure planned around your comfort, with modern equipment and an unhurried chairside manner.</p><div class="svc" id="svc"></div></div></section>
+<section id="doctors" class="docs"><div class="w"><h2>The hands behind your smile</h2><p class="lead">Specialists who explain before they treat.</p><div class="dg" id="docs"></div></div></section>
+<section id="reviews"><div class="w"><h2>In their words</h2><p class="lead">Notes from patients who sat in our chair.</p><div class="rv" id="rev"></div>
+ <div class="arr"><button id="pv" aria-label="Previous">←</button><button id="nx" aria-label="Next">→</button></div><p class="note">Sample reviews; replace with real ones from Admin.</p></div></section>
+<section id="contact"><div class="w ct">
+ <div><h2>Reserve your visit</h2><p class="lead">Leave your details and our front desk will call to confirm a time.</p>
+ <form class="f" id="book"><input name="name" placeholder="Full name" required><input name="phone" placeholder="Phone number" inputmode="tel" required>
+ <select name="service" id="bsvc"></select><input type="date" name="date" required><textarea name="msg" rows="3" placeholder="Anything we should know?"></textarea><button class="btn dark">Request appointment</button></form></div>
+ <div class="info"><div><label>Address</label><span id="c-addr"></span></div><div><label>Phone</label><a id="c-phone"></a></div><div><label>Email</label><a id="c-email"></a></div><div><label>Hours</label><span id="c-hours"></span></div>
+ <div><a class="btn" id="c-map" target="_blank">Open in Google Maps</a></div></div>
+</div></section>
+<footer><div class="w fr"><span class="logo" id="flogo" style="color:#fff"></span><span>© <span id="yr"></span> · <a id="ig" target="_blank">Instagram</a> · <a href="#admin" id="adm">Admin</a></span></div></footer>
+<a class="wa" id="wa" target="_blank" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.8-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></a>
+
+<div id="admin">
+ <div id="login" class="center"><h2 style="font-size:2.4rem">Admin</h2><p class="lead" style="margin:8px 0 20px">Enter your admin password</p><input id="apw" type="password" placeholder="Password"><br><br><button class="btn dark" id="lgn">Login</button> <button class="btn ghost" style="color:var(--plum)" id="bk">Back to site</button></div>
+ <div id="panel" style="display:none"><div class="side"><div class="logo" style="margin:0 14px 24px">Admin</div>
+  <button data-t="dash" class="on">Dashboard</button><button data-t="appts">Appointments</button><button data-t="site">Site & contact</button><button data-t="services">Treatments</button><button data-t="doctors">Doctors</button><button data-t="reviews">Reviews</button><button data-t="security">Password</button><button data-t="license">License</button>
+  <button id="vs">View site</button><button id="lo">Logout</button></div>
+  <div class="main" id="tab"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const KEY='kalo_site_v1';
+const DEF={site:{name:'Kalo Dental',title:'The art of a <em>beautiful</em> smile.',sub:'Painless, precise dentistry in a calm, private setting. From a routine clean to a complete smile makeover, every visit is crafted around you.',phone:'+91 00000 00000',whatsapp:'910000000000',email:'hello@kalodental.com',address:'Clinic address, update from Admin',hours:'Mon to Sat, 10 am to 8 pm',map:'Kalo Dental',instagram:'https://www.instagram.com/kalodental'},
+stats:[['10+','Years of practice'],['5,000+','Smiles cared for'],['4.9','Average rating']],
+services:[['','Root canal','Single-sitting, rotary root canal treatment with minimal discomfort.'],['','Teeth whitening','A visibly brighter shade in one supervised session.'],['','Braces and aligners','Metal, ceramic and clear aligners for teens and adults.'],['','Dental implants','Permanent replacements that look, feel and bite like your own.'],['','Crowns and veneers','Zirconia and porcelain work, shaded to match by hand.'],['',"Children's dentistry",'Gentle first visits that keep little ones at ease.']],
+doctors:[['Doctor name','BDS, MDS, specialisation','',''],['Doctor name','BDS, specialisation','','']],
+reviews:[['Completely painless root canal. They explained every step before starting.','Patient name'],['The calmest clinic I have been to. Spotless, and nobody rushed me.','Patient name'],['My aligner results came out exactly as they showed me on day one.','Patient name']],
+appts:[],admin:{pw:'admin123'},license:null};
+let D;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}D=D||structuredClone(DEF);
+if(D.site.title==='Healthy Smiles, Gentle Care.'){D.site.title=DEF.site.title;D.site.sub=DEF.site.sub}
+const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let API=false,TOK=sessionStorage.getItem('kalo_tok')||'';
+const api=(u,o={})=>fetch(u,{...o,headers:{'Content-Type':'application/json',Authorization:'Bearer '+TOK}}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Request failed');return j});
+const pick=()=>({site:D.site,stats:D.stats,services:D.services,doctors:D.doctors,reviews:D.reviews});
+const save=(content=true)=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}render();if(API&&content&&TOK)api('/api/content',{method:'PUT',body:JSON.stringify(pick())}).catch(e=>toast(e.message))};
+const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)};
+const title=t=>esc(t).replace(/&lt;em&gt;(.*?)&lt;\/em&gt;/g,'<em>$1</em>');
+function render(){const s=D.site;document.title=s.name;
+ const lg=esc(s.name).replace(/^(\S+)/,'$1<i>.</i>');$('brand').innerHTML=lg;$('flogo').innerHTML=lg;
+ $('h-title').innerHTML=title(s.title);$('h-sub').textContent=s.sub;$('h-call').href='tel:'+s.phone.replace(/\s/g,'');$('h-call').textContent=s.phone;
+ $('c-addr').textContent=s.address;$('c-phone').textContent=s.phone;$('c-phone').href='tel:'+s.phone.replace(/\s/g,'');$('c-email').textContent=s.email;$('c-email').href='mailto:'+s.email;$('c-hours').textContent=s.hours;
+ $('c-map').href='https://www.google.com/maps/search/'+encodeURIComponent(s.map);$('wa').href='https://wa.me/'+s.whatsapp;$('ig').href=s.instagram;$('yr').textContent=new Date().getFullYear()+' '+s.name;
+ $('stats').innerHTML=D.stats.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('');
+ $('svc').innerHTML=D.services.map((x,i)=>`<article><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${esc(x[1])}</h3><p>${esc(x[2])}</p></article>`).join('');
+ $('bsvc').innerHTML='<option value="">Choose a treatment</option>'+D.services.map(x=>`<option>${esc(x[1])}</option>`).join('');
+ $('docs').innerHTML=D.doctors.map(x=>`<div class="doc"><div class="ph">${x[2]?`<img src="${esc(x[2])}" alt="${esc(x[0])}">`:`<span>${esc((x[0]||'D').replace(/^Dr\.?\s*/,'')[0])}</span>`}</div><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p>${x[3]?`<small>${esc(x[3])}</small>`:''}</div>`).join('');
+ $('rev').innerHTML=D.reviews.map(x=>`<blockquote><p>“${esc(x[0])}”</p><cite>${esc(x[1])}</cite></blockquote>`).join('')}
+const rv=$('rev');$('pv').onclick=()=>rv.scrollBy({left:-rv.clientWidth*.8,behavior:'smooth'});$('nx').onclick=()=>rv.scrollBy({left:rv.clientWidth*.8,behavior:'smooth'});
+addEventListener('scroll',()=>$('hd').classList.toggle('s',scrollY>40),{passive:true});
+$('book').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+ if(API){try{await api('/api/appointments',{method:'POST',body:JSON.stringify(f)})}catch(x){return toast(x.message)}}
+ else{f.id=String(Date.now());f.status='New';f.created=new Date().toLocaleString();D.appts.unshift(f);save(false)}
+ e.target.reset();toast('Thank you. We will call you shortly.')};
+
+let authed=API?!!TOK:sessionStorage.getItem('kalo_auth')==='1',cur='dash';
+const openAdmin=()=>{$('admin').style.display='block';$('login').style.display=authed?'none':'block';$('panel').style.display=authed?'block':'none';if(authed)tab(cur)};
+const closeAdmin=()=>{$('admin').style.display='none';location.hash='top'};
+$('adm').onclick=e=>{e.preventDefault();openAdmin()};$('bk').onclick=closeAdmin;$('vs').onclick=closeAdmin;
+$('lgn').onclick=async()=>{if(API){try{TOK=(await api('/api/login',{method:'POST',body:JSON.stringify({password:$('apw').value})})).token;sessionStorage.setItem('kalo_tok',TOK);authed=true;openAdmin()}catch(x){toast(x.message)}return}
+ if($('apw').value===D.admin.pw){authed=true;sessionStorage.setItem('kalo_auth','1');openAdmin()}else toast('Wrong password')};
+$('lo').onclick=()=>{authed=false;TOK='';sessionStorage.removeItem('kalo_auth');sessionStorage.removeItem('kalo_tok');openAdmin()};
+document.querySelectorAll('.side button[data-t]').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+const fld=(k,v,l,ta)=>`<div><label>${l}</label>${ta?`<textarea data-k="${k}" rows="3">${esc(v)}</textarea>`:`<input data-k="${k}" value="${esc(v)}">`}</div>`;
+const list=(n,cols,off=0)=>`<div class="box"><table><tr>${cols.map(c=>`<th>${c}</th>`).join('')}<th></th></tr>${D[n].map((r,i)=>`<tr>${cols.map((c,j)=>`<td><input data-l="${n}" data-i="${i}" data-j="${j+off}" value="${esc(r[j+off])}"></td>`).join('')}<td><button class="btn sm red" data-del="${n}:${i}">Remove</button></td></tr>`).join('')}</table><br>
+ <button class="btn sm" data-add="${n}:${cols.length+off}">Add</button> <button class="btn sm dark" data-sl>Save changes</button></div>`;
+$('tab').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.add){const[n,c]=b.dataset.add.split(':');D[n].push(Array(+c).fill(''));save();tab(cur)}
+ if(b.dataset.del){const[n,i]=b.dataset.del.split(':');if(n==='appts'&&API){api('/api/appointments/'+D.appts[+i].id,{method:'DELETE'}).then(()=>{D.appts.splice(+i,1);tab(cur);toast('Removed')},x=>toast(x.message));return}D[n].splice(+i,1);save(n!=='appts');tab(cur);toast('Removed')}
+ if(b.hasAttribute('data-sl')){document.querySelectorAll('[data-l]').forEach(x=>D[x.dataset.l][x.dataset.i][x.dataset.j]=x.value);save();toast('Saved')}
+ if(b.hasAttribute('data-ss')){document.querySelectorAll('[data-k]').forEach(x=>D.site[x.dataset.k]=x.value);save();toast('Saved')}
+ if(b.hasAttribute('data-pw')){const v=$('np').value;if(v.length<6)return toast('At least 6 characters');if(API){api('/api/password',{method:'POST',body:JSON.stringify({password:v})}).then(()=>toast('Password changed'),x=>toast(x.message));return}D.admin.pw=v;save(false);toast('Password changed')}
+ if(b.hasAttribute('data-cp')){const r=[['Name','Phone','Service','Date','Message','Status','Created'],...D.appts.map(a=>[a.name,a.phone,a.service,a.date,a.msg,a.status,a.created])];
+  navigator.clipboard.writeText(r.map(x=>x.join('\t')).join('\n')).then(()=>toast('Copied, paste into Excel'),()=>toast('Copy not allowed here'))}};
+$('tab').onchange=e=>{const s=e.target.dataset.st;if(s===undefined)return;D.appts[+s].status=e.target.value;if(API)api('/api/appointments/'+D.appts[+s].id,{method:'PATCH',body:JSON.stringify({status:e.target.value})}).then(()=>toast('Updated'),x=>toast(x.message));else save(false)};
+async function tab(t){cur=t;if(API&&t==='appts'){try{D.appts=await api('/api/appointments')}catch(x){if(/Login/.test(x.message)){authed=false;TOK='';sessionStorage.removeItem('kalo_tok');return openAdmin()}toast(x.message)}}
+ if(API&&t==='license'){try{const l=await api('/api/license');$('tab').innerHTML=`<h2>License</h2><div class="box"><p><b>Status:</b> ${l.ok?'Active':'Inactive'}</p><p><b>Plan:</b> ${esc(l.plan||'-')}</p><p><b>Domain:</b> ${esc(l.domain||'-')}</p><p><b>Valid till:</b> ${esc(l.expires||'-')}</p></div>`}catch(x){toast(x.message)}}document.querySelectorAll('.side button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));const m=$('tab');
+ if(t==='dash'){const n=D.appts.filter(a=>a.status==='New').length;m.innerHTML=`<h2>Good day</h2><div class="kp"><div><b>${D.appts.length}</b>Appointment requests</div><div><b>${n}</b>Waiting for a call</div><div><b>${D.services.length}</b>Treatments listed</div><div><b>${D.doctors.length}</b>Doctors</div></div>`}
+ if(t==='appts')m.innerHTML=`<h2>Appointments</h2><div class="box">${D.appts.length?`<table><tr><th>Name</th><th>Phone</th><th>Treatment</th><th>Date</th><th>Note</th><th>Status</th><th></th></tr>${D.appts.map((a,i)=>`<tr><td>${esc(a.name)}<br><small>${esc(a.created)}</small></td><td>${esc(a.phone)}</td><td>${esc(a.service)}</td><td>${esc(a.date)}</td><td>${esc(a.msg)}</td><td><select data-st="${i}">${['New','Confirmed','Completed','Cancelled'].map(s=>`<option ${s===a.status?'selected':''}>${s}</option>`).join('')}</select></td><td><button class="btn sm red" data-del="appts:${i}">Remove</button></td></tr>`).join('')}</table><br><button class="btn sm" data-cp>Copy for Excel</button>`:'No appointment requests yet.'}</div>`;
+ if(t==='site'){const s=D.site;m.innerHTML=`<h2>Site & contact</h2><div class="box row">${fld('name',s.name,'Clinic name')}${fld('title',s.title,'Headline (wrap a word in &lt;em&gt; for rose gold)')}${fld('sub',s.sub,'Intro text',1)}${fld('address',s.address,'Address',1)}${fld('phone',s.phone,'Phone')}${fld('whatsapp',s.whatsapp,'WhatsApp number, digits only with country code')}${fld('email',s.email,'Email')}${fld('hours',s.hours,'Opening hours')}${fld('map',s.map,'Google Maps search text')}${fld('instagram',s.instagram,'Instagram link')}</div><button class="btn dark" data-ss>Save</button><h2 style="margin-top:34px">Highlights</h2>${list('stats',['Figure','Label'])}`}
+ if(t==='services')m.innerHTML='<h2>Treatments</h2>'+list('services',['Title','Description'],1);
+ if(t==='doctors')m.innerHTML='<h2>Doctors</h2>'+list('doctors',['Name','Qualification','Photo link','Short bio']);
+ if(t==='reviews')m.innerHTML='<h2>Reviews</h2>'+list('reviews',['Review','Patient name']);
+ if(t==='license'&&!API)m.innerHTML='<h2>License</h2><div class="box">Demo mode: license is checked on the live server.</div>';
+ if(t==='security')m.innerHTML=`<h2>Password</h2><div class="box"><label>New admin password</label><input id="np" type="password"><br><br><button class="btn dark" data-pw>Change password</button></div>`}
+render();
+fetch('/api/content').then(r=>r.ok?r.json():Promise.reject()).then(c=>{API=true;authed=!!TOK;if(c&&c.site)Object.assign(D,c);render();if(location.hash==='#admin')openAdmin()}).catch(()=>{if(location.hash==='#admin')openAdmin()});
+}
+</script>
+</body>
+</html>
