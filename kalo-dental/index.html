@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalo Dental</title>
+<style>
+:root{--p:#0e7c86;--pd:#0a5a61;--a:#f4b942;--bg:#f7fbfb;--t:#1d2b2d;--m:#5b6b6d;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--t);background:var(--bg);line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{max-width:1140px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;background:#fff;box-shadow:0 1px 8px #0001;z-index:10}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}.logo{font-weight:800;font-size:1.4rem;color:var(--p)}
+nav ul{display:flex;gap:22px;list-style:none}nav ul a:hover{color:var(--p)}
+.btn{display:inline-block;background:var(--p);color:#fff;padding:12px 22px;border-radius:40px;border:0;font-weight:600;cursor:pointer}.btn:hover{background:var(--pd)}.btn.alt{background:var(--a);color:#222}.btn.sm{padding:7px 14px;font-size:.85rem}.btn.red{background:#c0392b}
+.hero{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;padding:90px 0}.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;max-width:640px}.hero p{max-width:560px;margin:18px 0 28px;opacity:.9}
+section{padding:70px 0}h2{font-size:2rem;margin-bottom:8px}.sub{color:var(--m);margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:#fff;border-radius:var(--r);padding:26px;box-shadow:0 4px 18px #0e7c8612}.card .ic{font-size:2rem}.card h3{margin:10px 0 6px}.card p{color:var(--m);font-size:.95rem}
+.stats{display:flex;flex-wrap:wrap;gap:30px;margin-top:40px}.stats b{font-size:2rem;display:block}
+.doc img{width:100%;height:220px;object-fit:cover;border-radius:10px;background:#dfeeee}
+.quote{font-style:italic}.quote small{display:block;margin-top:10px;font-style:normal;font-weight:600;color:var(--p)}
+form.f{display:grid;gap:12px}input,textarea,select{width:100%;padding:12px;border:1px solid #cfdcdc;border-radius:10px;font:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:30px}@media(max-width:800px){.two{grid-template-columns:1fr}nav ul{display:none}}
+footer{background:#0b2e31;color:#cfe;padding:40px 0;font-size:.9rem}
+.wa{position:fixed;right:20px;bottom:20px;background:#25d366;color:#fff;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;box-shadow:0 4px 14px #0003}
+/* admin */
+#admin,#lic{display:none;position:fixed;inset:0;background:#eef4f4;z-index:50;overflow:auto}
+.side{position:fixed;left:0;top:0;bottom:0;width:220px;background:#0b2e31;color:#fff;padding:20px}.side button{display:block;width:100%;text-align:left;background:none;border:0;color:#cfe;padding:10px;border-radius:8px;cursor:pointer;font:inherit}.side button.on,.side button:hover{background:#ffffff1a;color:#fff}
+.main{margin-left:220px;padding:30px}.main h2{margin-bottom:20px}table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}td,th{padding:10px;border-bottom:1px solid #eee;text-align:left;font-size:.9rem;vertical-align:top}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.box{background:#fff;padding:22px;border-radius:12px;margin-bottom:18px}label{font-size:.8rem;color:var(--m);font-weight:600}
+.center{max-width:420px;margin:12vh auto;background:#fff;padding:34px;border-radius:16px;box-shadow:0 10px 40px #0002}.pill{padding:3px 10px;border-radius:20px;font-size:.75rem;background:#e6f4f4;color:var(--p)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 20px;border-radius:30px;display:none;z-index:99}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><a class="logo" id="brand" href="#">Kalo Dental</a>
+<ul><li><a href="#services">Services</a></li><li><a href="#doctors">Doctors</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#contact">Contact</a></li></ul>
+<a class="btn sm" href="#contact">Book Appointment</a></nav></div></header>
+
+<div class="hero"><div class="wrap"><h1 id="h-title"></h1><p id="h-sub"></p>
+<a class="btn alt" href="#contact">Book a Visit</a> <a class="btn" style="background:#ffffff26" id="h-call" href="#">Call Now</a>
+<div class="stats" id="stats"></div></div></div>
+
+<section id="services"><div class="wrap"><h2>Our Treatments</h2><p class="sub">Complete dental care under one roof.</p><div class="grid" id="svc"></div></div></section>
+<section id="doctors" style="background:#fff"><div class="wrap"><h2>Meet Our Doctors</h2><p class="sub">Experienced, gentle and patient-first.</p><div class="grid" id="docs"></div></div></section>
+<section id="reviews"><div class="wrap"><h2>Patient Stories</h2><p class="sub">What our patients say.</p><div class="grid" id="rev"></div></div></section>
+<section id="contact" style="background:#fff"><div class="wrap two">
+ <div><h2>Book an Appointment</h2><p class="sub">We'll call you back to confirm.</p>
+ <form class="f" id="book"><input name="name" placeholder="Full name" required><input name="phone" placeholder="Phone" required>
+ <select name="service" id="bsvc"></select><input type="date" name="date" required><textarea name="msg" rows="3" placeholder="Message (optional)"></textarea><button class="btn">Request Appointment</button></form></div>
+ <div><h2>Visit Us</h2><p id="c-addr"></p><p>📞 <a id="c-phone"></a></p><p>✉️ <a id="c-email"></a></p><p>🕘 <span id="c-hours"></span></p>
+ <iframe id="c-map" style="width:100%;height:240px;border:0;border-radius:12px;margin-top:14px" loading="lazy"></iframe></div>
+</div></section>
+<footer><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><span>© <span id="yr"></span> <span class="bn"></span>. All rights reserved.</span>
+<span><a id="ig" target="_blank">Instagram</a> · <a href="#admin" onclick="openAdmin()">Admin</a></span></div></footer>
+<a class="wa" id="wa" target="_blank">💬</a>
+
+<!-- LICENSE -->
+<div id="lic"><div class="center"><h2>Activate License</h2><p class="sub" style="margin-bottom:16px">Enter the license key provided by your vendor.</p>
+<input id="lkey" placeholder="KALO-XXXX-XXXX-XXXX"><br><br><button class="btn" onclick="activate()">Activate</button>
+<p id="lerr" style="color:#c0392b;margin-top:10px"></p><p style="font-size:.8rem;color:var(--m);margin-top:14px">Demo key: <code>KALO-DEMO-2027-PRO1</code></p></div></div>
+
+<!-- ADMIN -->
+<div id="admin">
+ <div id="login" class="center"><h2>Admin Login</h2><br><input id="apw" type="password" placeholder="Password (demo: admin123)"><br><br><button class="btn" onclick="login()">Login</button> <button class="btn" style="background:#888" onclick="closeAdmin()">Back to site</button></div>
+ <div id="panel" style="display:none"><div class="side"><div class="logo" style="color:#fff;margin-bottom:20px">Admin</div>
+  <button data-t="dash" class="on">📊 Dashboard</button><button data-t="appts">📅 Appointments</button><button data-t="site">🏠 Site & Contact</button><button data-t="services">🦷 Services</button><button data-t="doctors">👩‍⚕️ Doctors</button><button data-t="reviews">⭐ Reviews</button><button data-t="license">🔑 License</button><button data-t="security">🔒 Security</button>
+  <hr style="opacity:.2;margin:14px 0"><button onclick="closeAdmin()">↩ View Site</button><button onclick="logout()">⏻ Logout</button></div>
+  <div class="main" id="tab"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY='kalo_site_v1';
+const DEF={site:{name:'Kalo Dental',title:'Healthy Smiles, Gentle Care.',sub:'Modern dentistry with painless treatments, advanced equipment and a team that genuinely cares about your comfort.',phone:'+91 00000 00000',whatsapp:'910000000000',email:'hello@kalodental.com',address:'Clinic address — update from Admin',hours:'Mon–Sat 10:00 AM – 8:00 PM',map:'Kalo Dental',instagram:'https://www.instagram.com/kalodental',color:'#0e7c86'},
+stats:[['10+','Years of care'],['5000+','Happy patients'],['4.9★','Google rating']],
+services:[['🦷','Root Canal Treatment','Single-sitting, painless RCT with rotary endodontics.'],['✨','Teeth Whitening','Brighter smile in one visit, safely.'],['😁','Braces & Aligners','Metal, ceramic and clear aligners for every age.'],['🔩','Dental Implants','Permanent, natural-looking tooth replacement.'],['👑','Crowns & Bridges','Zirconia and ceramic restorations.'],['🧒','Kids Dentistry','Friendly, fear-free care for children.']],
+doctors:[['Dr. Name Here','BDS, MDS — Prosthodontist','',''],['Dr. Name Here','BDS — Cosmetic Dentist','','']],
+reviews:[['Very gentle and professional. My root canal was completely painless!','Patient A'],['Clean clinic and friendly staff. Highly recommend.','Patient B'],['Great results with aligners, explained everything clearly.','Patient C']],
+appts:[],admin:{pw:'admin123'},license:null};
+let D=JSON.parse(localStorage.getItem(KEY)||'null')||structuredClone(DEF);
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(D));render()};
+const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2000)}
+
+/* ---- License (client-side demo; move validation to server in production) ---- */
+function chk(k){k=k.trim().toUpperCase();if(!/^KALO-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(k))return null;
+ let s=0;for(const c of k.replace(/-/g,''))s=(s*31+c.charCodeAt(0))%9973;
+ const yr=+k.split('-')[2];return{key:k,plan:k.endsWith('PRO1')?'Pro':'Standard',expires:(isNaN(yr)?2027:yr)+'-12-31',sig:s}}
+function licValid(){return D.license&&new Date(D.license.expires)>=new Date()}
+function activate(){const l=chk($('lkey').value);if(!l){$('lerr').textContent='Invalid license key.';return}
+ if(new Date(l.expires)<new Date()){$('lerr').textContent='This license has expired.';return}
+ l.activated=new Date().toISOString().slice(0,10);l.domain=location.hostname||'local';D.license=l;save();$('lic').style.display='none';toast('License activated')}
+function gate(){if(!licValid()){$('lic').style.display='block'}}
+
+/* ---- Public render ---- */
+function render(){const s=D.site;document.documentElement.style.setProperty('--p',s.color);document.title=s.name;
+ $('brand').textContent=s.name;document.querySelectorAll('.bn').forEach(e=>e.textContent=s.name);$('h-title').textContent=s.title;$('h-sub').textContent=s.sub;
+ $('h-call').href='tel:'+s.phone.replace(/\s/g,'');$('c-addr').textContent='📍 '+s.address;$('c-phone').textContent=s.phone;$('c-phone').href='tel:'+s.phone.replace(/\s/g,'');
+ $('c-email').textContent=s.email;$('c-email').href='mailto:'+s.email;$('c-hours').textContent=s.hours;$('c-map').src='https://maps.google.com/maps?q='+encodeURIComponent(s.map)+'&output=embed';
+ $('wa').href='https://wa.me/'+s.whatsapp;$('ig').href=s.instagram;$('yr').textContent=new Date().getFullYear();
+ $('stats').innerHTML=D.stats.map(x=>`<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('');
+ $('svc').innerHTML=D.services.map(x=>`<div class="card"><div class="ic">${esc(x[0])}</div><h3>${esc(x[1])}</h3><p>${esc(x[2])}</p></div>`).join('');
+ $('bsvc').innerHTML='<option value="">Select treatment</option>'+D.services.map(x=>`<option>${esc(x[1])}</option>`).join('');
+ $('docs').innerHTML=D.doctors.map(x=>`<div class="card doc">${x[2]?`<img src="${esc(x[2])}" alt="">`:'<img alt="">'}<h3>${esc(x[0])}</h3><p>${esc(x[1])}</p>${x[3]?`<p>${esc(x[3])}</p>`:''}</div>`).join('');
+ $('rev').innerHTML=D.reviews.map(x=>`<div class="card quote">“${esc(x[0])}”<small>— ${esc(x[1])}</small></div>`).join('')}
+$('book').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));f.id=Date.now();f.status='New';f.created=new Date().toLocaleString();D.appts.unshift(f);save();e.target.reset();toast('Request sent! We will call you shortly.')};
+
+/* ---- Admin ---- */
+let authed=sessionStorage.getItem('kalo_auth')==='1',cur='dash';
+function openAdmin(){$('admin').style.display='block';$('login').style.display=authed?'none':'block';$('panel').style.display=authed?'block':'none';if(authed)tab(cur)}
+function closeAdmin(){$('admin').style.display='none';history.replaceState(null,'',' ')}
+function login(){if($('apw').value===D.admin.pw){authed=true;sessionStorage.setItem('kalo_auth','1');openAdmin()}else toast('Wrong password')}
+function logout(){authed=false;sessionStorage.removeItem('kalo_auth');openAdmin()}
+document.querySelectorAll('.side button[data-t]').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+function field(k,v,lab,ta){return `<div><label>${lab}</label>${ta?`<textarea data-k="${k}" rows="3">${esc(v)}</textarea>`:`<input data-k="${k}" value="${esc(v)}">`}</div>`}
+function listEditor(name,cols){return `<div class="box"><table><tr>${cols.map(c=>`<th>${c}</th>`).join('')}<th></th></tr>${D[name].map((r,i)=>`<tr>${cols.map((c,j)=>`<td><input data-l="${name}" data-i="${i}" data-j="${j}" value="${esc(r[j])}"></td>`).join('')}<td><button class="btn sm red" onclick="D.${name}.splice(${i},1);save();tab(cur)">✕</button></td></tr>`).join('')}</table><br>
+ <button class="btn sm" onclick="D.${name}.push(Array(${cols.length}).fill(''));save();tab(cur)">+ Add</button> <button class="btn sm alt" onclick="saveList()">Save changes</button></div>`}
+function saveList(){document.querySelectorAll('[data-l]').forEach(e=>D[e.dataset.l][e.dataset.i][e.dataset.j]=e.value);save();toast('Saved')}
+function tab(t){cur=t;document.querySelectorAll('.side button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));const m=$('tab');
+ const L=D.license;
+ if(t==='dash'){const n=D.appts.filter(a=>a.status==='New').length;m.innerHTML=`<h2>Dashboard</h2><div class="grid">
+  <div class="card"><h3>${D.appts.length}</h3><p>Total appointment requests</p></div><div class="card"><h3>${n}</h3><p>New / pending</p></div>
+  <div class="card"><h3>${D.services.length}</h3><p>Services listed</p></div><div class="card"><h3>${L?L.plan:'—'}</h3><p>License ${licValid()?'active till '+L.expires:'inactive'}</p></div></div>`}
+ if(t==='appts'){m.innerHTML=`<h2>Appointments</h2><div class="box">${D.appts.length?`<table><tr><th>Name</th><th>Phone</th><th>Service</th><th>Date</th><th>Message</th><th>Status</th><th></th></tr>${D.appts.map((a,i)=>`<tr><td>${esc(a.name)}<br><small>${esc(a.created)}</small></td><td><a href="tel:${esc(a.phone)}">${esc(a.phone)}</a></td><td>${esc(a.service)}</td><td>${esc(a.date)}</td><td>${esc(a.msg)}</td>
+  <td><select onchange="D.appts[${i}].status=this.value;save()">${['New','Confirmed','Completed','Cancelled'].map(s=>`<option ${s===a.status?'selected':''}>${s}</option>`).join('')}</select></td><td><button class="btn sm red" onclick="D.appts.splice(${i},1);save();tab(cur)">✕</button></td></tr>`).join('')}</table>
+  <br><button class="btn sm" onclick="csv()">Export CSV</button>`:'No appointment requests yet.'}</div>`}
+ if(t==='site'){const s=D.site;m.innerHTML=`<h2>Site & Contact</h2><div class="box row">${field('name',s.name,'Clinic name')}${field('color',s.color,'Brand colour (hex)')}${field('title',s.title,'Hero headline')}${field('sub',s.sub,'Hero sub-text',1)}
+  ${field('phone',s.phone,'Phone')}${field('whatsapp',s.whatsapp,'WhatsApp (country code, digits only)')}${field('email',s.email,'Email')}${field('hours',s.hours,'Opening hours')}${field('address',s.address,'Address',1)}${field('map',s.map,'Google Maps search text')}${field('instagram',s.instagram,'Instagram URL')}</div>
+  <button class="btn" onclick="document.querySelectorAll('[data-k]').forEach(e=>D.site[e.dataset.k]=e.value);save();toast('Saved')">Save</button><h2 style="margin-top:30px">Hero stats</h2>${listEditor('stats',['Value','Label'])}`}
+ if(t==='services'){m.innerHTML='<h2>Services</h2>'+listEditor('services',['Icon','Title','Description'])}
+ if(t==='doctors'){m.innerHTML='<h2>Doctors</h2>'+listEditor('doctors',['Name','Qualification','Photo URL','Bio'])}
+ if(t==='reviews'){m.innerHTML='<h2>Reviews</h2>'+listEditor('reviews',['Review','Patient name'])}
+ if(t==='license'){m.innerHTML=`<h2>License</h2><div class="box">${L?`<p><b>Key:</b> ${esc(L.key.slice(0,10))}••••</p><p><b>Plan:</b> <span class="pill">${esc(L.plan)}</span></p><p><b>Activated:</b> ${esc(L.activated)} on ${esc(L.domain)}</p><p><b>Expires:</b> ${esc(L.expires)} ${licValid()?'✅':'❌ expired'}</p><br>
+  <button class="btn sm red" onclick="if(confirm('Deactivate license? Site will lock.')){D.license=null;save();location.reload()}">Deactivate</button>`:'No license.'}</div>`}
+ if(t==='security'){m.innerHTML=`<h2>Security</h2><div class="box"><label>New admin password</label><input id="np" type="password"><br><br><button class="btn" onclick="if($('np').value.length<6)return toast('Min 6 chars');D.admin.pw=$('np').value;save();toast('Password changed')">Change password</button></div>
+  <div class="box"><button class="btn sm" onclick="const b=new Blob([JSON.stringify(D,null,2)]);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kalo-backup.json';a.click()">Download backup</button>
+  <button class="btn sm red" onclick="if(confirm('Reset all content to defaults?')){const l=D.license;D=structuredClone(DEF);D.license=l;save();tab(cur)}">Reset content</button></div>`}
+}
+function csv(){const r=[['Name','Phone','Service','Date','Message','Status','Created'],...D.appts.map(a=>[a.name,a.phone,a.service,a.date,a.msg,a.status,a.created])];
+ const b=new Blob([r.map(x=>x.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n')]);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='appointments.csv';a.click()}
+render();gate();if(location.hash==='#admin')openAdmin();
+</script>
+</body>
+</html>
