@@ -6,7 +6,7 @@
 <meta name="claude:search" content="A dental clinic website with treatments, doctors, patient reviews and an appointment booking form. A built-in admin panel lets staff edit all site content and manage appointment requests.">
 <style>
 :root{--p:#0e7c86;--pd:#0a5a61;--a:#f4b942;--bg:#f7fbfb;--t:#1d2b2d;--m:#5b6b6d;--r:14px}
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--t);background:var(--bg);line-height:1.6}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}html,body{overflow-x:hidden;max-width:100%;touch-action:pan-y pinch-zoom;overscroll-behavior-x:none}img,iframe{max-width:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--t);background:var(--bg);line-height:1.6}
 a{color:inherit;text-decoration:none}.wrap{max-width:1140px;margin:auto;padding:0 20px}
 header{position:sticky;top:0;background:#fff;box-shadow:0 1px 8px #0001;z-index:10}
 nav{display:flex;align-items:center;justify-content:space-between;height:68px}.logo{font-weight:800;font-size:1.4rem;color:var(--p)}
@@ -20,7 +20,9 @@ section{padding:70px 0}h2{font-size:2rem;margin-bottom:8px}.sub{color:var(--m);m
 .doc img{width:100%;height:220px;object-fit:cover;border-radius:10px;background:#dfeeee}
 .quote{font-style:italic}.quote small{display:block;margin-top:10px;font-style:normal;font-weight:600;color:var(--p)}
 form.f{display:grid;gap:12px}input,textarea,select{width:100%;padding:12px;border:1px solid #cfdcdc;border-radius:10px;font:inherit}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:30px}@media(max-width:800px){.two{grid-template-columns:1fr}nav ul{display:none}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:30px}@media(max-width:800px){.two{grid-template-columns:1fr}nav ul{display:none}.grid{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}
+.side{position:static;width:auto;display:flex;flex-wrap:wrap;gap:4px;padding:12px}.side button{width:auto;padding:8px 10px;font-size:.85rem}.side .logo,.side hr{display:none}.main{margin-left:0;padding:16px}.box{overflow-x:auto}.center{margin:8vh 16px}nav .btn{padding:8px 14px;font-size:.8rem}}
+#admin{overflow-x:hidden}
 footer{background:#0b2e31;color:#cfe;padding:40px 0;font-size:.9rem}
 .wa{position:fixed;right:20px;bottom:20px;background:#25d366;color:#fff;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;box-shadow:0 4px 14px #0003}
 /* admin */
