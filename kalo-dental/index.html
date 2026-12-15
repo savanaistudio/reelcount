@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kalo Dental</title>
+<meta name="claude:search" content="A dental clinic website with treatments, doctors, patient reviews and an appointment booking form. A built-in admin panel lets staff edit all site content and manage appointment requests.">
 <style>
 :root{--p:#0e7c86;--pd:#0a5a61;--a:#f4b942;--bg:#f7fbfb;--t:#1d2b2d;--m:#5b6b6d;--r:14px}
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--t);background:var(--bg);line-height:1.6}
@@ -48,7 +49,7 @@ footer{background:#0b2e31;color:#cfe;padding:40px 0;font-size:.9rem}
  <form class="f" id="book"><input name="name" placeholder="Full name" required><input name="phone" placeholder="Phone" required>
  <select name="service" id="bsvc"></select><input type="date" name="date" required><textarea name="msg" rows="3" placeholder="Message (optional)"></textarea><button class="btn">Request Appointment</button></form></div>
  <div><h2>Visit Us</h2><p id="c-addr"></p><p>📞 <a id="c-phone"></a></p><p>✉️ <a id="c-email"></a></p><p>🕘 <span id="c-hours"></span></p>
- <iframe id="c-map" style="width:100%;height:240px;border:0;border-radius:12px;margin-top:14px" loading="lazy"></iframe></div>
+ <a class="btn sm" id="c-map" target="_blank" style="margin-top:12px">Open in Google Maps</a></div>
 </div></section>
 <footer><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><span>© <span id="yr"></span> <span class="bn"></span>. All rights reserved.</span>
 <span><a id="ig" target="_blank">Instagram</a> · <a href="#admin" onclick="openAdmin()">Admin</a></span></div></footer>
@@ -63,7 +64,7 @@ footer{background:#0b2e31;color:#cfe;padding:40px 0;font-size:.9rem}
 <div id="admin">
  <div id="login" class="center"><h2>Admin Login</h2><br><input id="apw" type="password" placeholder="Password (demo: admin123)"><br><br><button class="btn" onclick="login()">Login</button> <button class="btn" style="background:#888" onclick="closeAdmin()">Back to site</button></div>
  <div id="panel" style="display:none"><div class="side"><div class="logo" style="color:#fff;margin-bottom:20px">Admin</div>
-  <button data-t="dash" class="on">📊 Dashboard</button><button data-t="appts">📅 Appointments</button><button data-t="site">🏠 Site & Contact</button><button data-t="services">🦷 Services</button><button data-t="doctors">👩‍⚕️ Doctors</button><button data-t="reviews">⭐ Reviews</button><button data-t="license">🔑 License</button><button data-t="security">🔒 Security</button>
+  <button data-t="dash" class="on">📊 Dashboard</button><button data-t="appts">📅 Appointments</button><button data-t="site">🏠 Site & Contact</button><button data-t="services">🦷 Services</button><button data-t="doctors">👩‍⚕️ Doctors</button><button data-t="reviews">⭐ Reviews</button><button data-t="security">🔒 Security</button>
   <hr style="opacity:.2;margin:14px 0"><button onclick="closeAdmin()">↩ View Site</button><button onclick="logout()">⏻ Logout</button></div>
   <div class="main" id="tab"></div></div>
 </div>
@@ -96,7 +97,7 @@ function gate(){if(!licValid()){$('lic').style.display='block'}}
 function render(){const s=D.site;document.documentElement.style.setProperty('--p',s.color);document.title=s.name;
  $('brand').textContent=s.name;document.querySelectorAll('.bn').forEach(e=>e.textContent=s.name);$('h-title').textContent=s.title;$('h-sub').textContent=s.sub;
  $('h-call').href='tel:'+s.phone.replace(/\s/g,'');$('c-addr').textContent='📍 '+s.address;$('c-phone').textContent=s.phone;$('c-phone').href='tel:'+s.phone.replace(/\s/g,'');
- $('c-email').textContent=s.email;$('c-email').href='mailto:'+s.email;$('c-hours').textContent=s.hours;$('c-map').src='https://maps.google.com/maps?q='+encodeURIComponent(s.map)+'&output=embed';
+ $('c-email').textContent=s.email;$('c-email').href='mailto:'+s.email;$('c-hours').textContent=s.hours;$('c-map').href='https://www.google.com/maps/search/'+encodeURIComponent(s.map);
  $('wa').href='https://wa.me/'+s.whatsapp;$('ig').href=s.instagram;$('yr').textContent=new Date().getFullYear();
  $('stats').innerHTML=D.stats.map(x=>`<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('');
  $('svc').innerHTML=D.services.map(x=>`<div class="card"><div class="ic">${esc(x[0])}</div><h3>${esc(x[1])}</h3><p>${esc(x[2])}</p></div>`).join('');
@@ -138,7 +139,7 @@ function tab(t){cur=t;document.querySelectorAll('.side button[data-t]').forEach(
 }
 function csv(){const r=[['Name','Phone','Service','Date','Message','Status','Created'],...D.appts.map(a=>[a.name,a.phone,a.service,a.date,a.msg,a.status,a.created])];
  const b=new Blob([r.map(x=>x.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n')]);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='appointments.csv';a.click()}
-render();gate();if(location.hash==='#admin')openAdmin();
+render();if(location.hash==='#admin')openAdmin();
 </script>
 </body>
 </html>
